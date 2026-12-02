@@ -18,8 +18,13 @@ function getServiceSlugFromHash(hash: string): string | null {
 
 function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('lta-theme');
-    return saved === 'dark' || saved === 'light' ? saved : 'light';
+    try {
+      const saved = window.localStorage.getItem('lta-theme');
+      return saved === 'dark' || saved === 'light' ? saved : 'light';
+    } catch (error) {
+      console.warn('Unable to read the saved theme preference.', error);
+      return 'light';
+    }
   });
   const [activeSection, setActiveSection] = useState('top');
   const [selectedService, setSelectedService] = useState('');
@@ -31,7 +36,11 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('lta-theme', theme);
+    try {
+      window.localStorage.setItem('lta-theme', theme);
+    } catch (error) {
+      console.warn('Unable to save the theme preference.', error);
+    }
   }, [theme]);
 
   const toggleTheme = () => {
@@ -113,6 +122,11 @@ function App() {
     const elements = document.querySelectorAll('.reveal-on-scroll');
     if (elements.length === 0) return;
 
+    if (typeof window.IntersectionObserver !== 'function') {
+      elements.forEach((element) => element.classList.add('reveal-visible'));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -134,6 +148,7 @@ function App() {
       setActiveSection('services');
       return;
     }
+    if (typeof window.IntersectionObserver !== 'function') return;
 
     const sectionIds = ['top', 'workflow', 'services', 'finder', 'about', 'contact'];
     const observer = new IntersectionObserver(
