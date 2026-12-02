@@ -174,21 +174,9 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Adv. Arun Sharma',
-    role: 'Senior Advocate',
+    role: 'CEO and Founder',
     initials: 'AS',
     focus: 'Corporate law, statutory disputes, legal drafting & advisory representation',
-  },
-  {
-    name: 'Adv. Vandana Sharma',
-    role: 'Advocate & Legal Advisor',
-    initials: 'VS',
-    focus: 'Entity structuring, trademark protection, agreements & regulatory compliance',
-  },
-  {
-    name: 'CA Neelam Sharma',
-    role: 'Chartered Accountant',
-    initials: 'NS',
-    focus: 'Income tax, GST compliance, statutory audits, ROC filings & financial advisory',
   },
 ];
 
