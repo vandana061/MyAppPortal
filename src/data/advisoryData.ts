@@ -144,7 +144,7 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
     title: 'Drafting, Audit & Portal Filing',
     subtitle: 'Expert legal & CA execution',
     duration: 'Day 2 – Day 6',
-    owner: 'CA Neelam Sharma & Legal Team',
+    owner: 'Legal Team',
     description:
       'Our Chartered Accountants and Advocates draft deeds, reconcile ledgers, prepare returns, and submit applications on Income Tax, GST, MCA, or IP India portals.',
     actions: [
