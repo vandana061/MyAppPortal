@@ -121,8 +121,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               className="menu-toggle"
-              aria-label="Toggle menu"
+              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={menuOpen}
+              aria-controls="primary-navigation"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
               <span />
@@ -131,7 +132,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`} aria-label="Primary navigation">
+          <nav
+            id="primary-navigation"
+            className={`nav-links ${menuOpen ? 'nav-open' : ''}`}
+            aria-label="Primary navigation"
+          >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
