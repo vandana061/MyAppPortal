@@ -16,16 +16,46 @@ function getServiceSlugFromHash(hash: string): string | null {
   return match ? match[1] : null;
 }
 
+function getSavedTheme(): 'light' | 'dark' {
+  let savedCookie: string | undefined;
+  try {
+    savedCookie = document.cookie
+      .split(';')
+      .map((cookie) => cookie.trim())
+      .find((cookie) => cookie.startsWith('lta-theme='))
+      ?.slice('lta-theme='.length);
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference cookie.', error);
+  }
+
+  if (savedCookie === 'dark' || savedCookie === 'light') return savedCookie;
+
+  try {
+    const saved = window.localStorage.getItem('lta-theme');
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference.', error);
+    return 'light';
+  }
+}
+
+function saveTheme(theme: 'light' | 'dark') {
+  try {
+    window.localStorage.setItem('lta-theme', theme);
+  } catch (error) {
+    console.warn('Unable to save the theme preference in local storage.', error);
+  }
+
+  try {
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `lta-theme=${theme}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+  } catch (error) {
+    console.warn('Unable to save the theme preference in a cookie.', error);
+  }
+}
+
 function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const saved = window.localStorage.getItem('lta-theme');
-      return saved === 'dark' || saved === 'light' ? saved : 'light';
-    } catch (error) {
-      console.warn('Unable to read the saved theme preference.', error);
-      return 'light';
-    }
-  });
+  const [theme, setTheme] = useState<'light' | 'dark'>(getSavedTheme);
   const [activeSection, setActiveSection] = useState('top');
   const [selectedService, setSelectedService] = useState('');
   const [prefillNote, setPrefillNote] = useState('');
@@ -36,15 +66,12 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      window.localStorage.setItem('lta-theme', theme);
-    } catch (error) {
-      console.warn('Unable to save the theme preference.', error);
-    }
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    saveTheme(nextTheme);
   };
 
   const activeServiceEntry = getServicePageBySlug(serviceSlug);
